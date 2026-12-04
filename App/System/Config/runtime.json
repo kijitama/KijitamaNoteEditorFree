@@ -1,0 +1,27 @@
+{
+  "paths": {
+    "articleData": "Data/Articles",
+    "editorAssets": "Assets/ArticleCanvas",
+    "editorProfile": "Data/WebView2",
+    "webViewLibrary": "Libraries/WebView2"
+  },
+  "pollMs": {
+    "editor": 100,
+    "linkPreview": 250
+  },
+  "preview": {
+    "requestSeconds": 12,
+    "totalMs": 20000,
+    "maxRequests": 6,
+    "pageBytes": 2097152,
+    "imageBytes": 5242880,
+    "titleChars": 300,
+    "descriptionChars": 500,
+    "urlChars": 4096,
+    "concurrentJobs": 4
+  },
+  "media": {
+    "imageMiB": 20,
+    "coverDataUrlChars": 31457280
+  }
+}

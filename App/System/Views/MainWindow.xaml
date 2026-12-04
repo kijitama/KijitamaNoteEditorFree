@@ -1,0 +1,157 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="KijitamaNoteEditor" Width="1200" Height="850"
+        MinWidth="760" MinHeight="550" WindowStartupLocation="CenterScreen"
+        Background="#F4F7F8">
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="14,7"/>
+            <Setter Property="Margin" Value="0,0,8,0"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Foreground" Value="#334E68"/>
+            <Setter Property="BorderBrush" Value="#D5DEE6"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#EAF0F5"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="ButtonBorder" Property="Background" Value="#DDE7EF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="36"/>
+        </Grid.RowDefinitions>
+        <!-- Header reserved for application-wide actions. -->
+        <Border Name="HeaderArea" Grid.Row="0" Padding="12,12,12,10"
+                BorderBrush="#E1E5E8" BorderThickness="0,0,0,1">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Menu Name="AppMenu" Background="Transparent"/>
+                <Grid Grid.Row="1" Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <WrapPanel VerticalAlignment="Top">
+                    <Button Name="New" Content="新しい記事"/>
+
+                    <Button Name="Save" Content="保存"/>
+                    <Button Name="SaveAs" Content="複製して保存"/>
+                    </WrapPanel>
+                    
+                </Grid>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="104"/>
+                <ColumnDefinition Name="ArticleColumn" Width="0"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Name="ArticleManagementColumn" Width="0"/>
+                <ColumnDefinition Width="104"/>
+            </Grid.ColumnDefinitions>
+            <Border Name="ArticlePanel" Grid.Column="1" Visibility="Collapsed" Padding="8" BorderBrush="#D5DEE6" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <TextBlock Text="記事一覧" FontSize="18" FontWeight="Bold" Margin="0,4,0,10"/>
+                        
+                        <TextBox Name="ArticleFilter" Height="30" Padding="5" ToolTip="タイトル・本文で記事を絞り込み" AutomationProperties.Name="記事リストの絞り込み"/>
+                        <TextBlock Text="タイトル・本文で絞り込み" FontSize="11" Foreground="#718096" Margin="0,3,0,5"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <Button Name="Newest" Content="↓ 新しい順" Padding="5,6" Margin="0,0,3,0" FontSize="11" ToolTip="初回保存日時が新しい順"/>
+                            <Button Name="Oldest" Content="↑ 古い順" Padding="5,6" Margin="0,0,3,0" FontSize="11" ToolTip="初回保存日時が古い順"/>
+                            <Button Name="RefreshArticles" Content="一覧を更新" Padding="5,6" Margin="0" FontSize="11"/>
+                        </StackPanel>
+                        <TextBlock Name="ArticleCount" FontSize="11" Foreground="#718096" Margin="0,0,0,6"/>
+                    </StackPanel>
+                    <Grid>
+                        <ListBox Name="ArticleList" BorderBrush="#D5DEE6" Background="Transparent" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="White" BorderBrush="#D5DEE6" BorderThickness="1" CornerRadius="5" Padding="7" Margin="0,3">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="48"/>
+                                                <ColumnDefinition Width="*"/>
+                                            </Grid.ColumnDefinitions>
+                                            <Border Width="42" Height="42" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                                    Background="#F3F6F8" BorderBrush="#E1E7EC" BorderThickness="1" CornerRadius="3">
+                                                <Image Source="{Binding Thumbnail}" Stretch="Uniform" Margin="1"/>
+                                            </Border>
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding Title}" TextWrapping="Wrap" MaxHeight="42" TextTrimming="CharacterEllipsis" Foreground="#334E68" ToolTip="{Binding Title}"/>
+                                                <TextBlock Text="{Binding DateLabel}" FontSize="10" Foreground="#718096" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock Name="ArticleEmpty" TextWrapping="Wrap" Margin="12" VerticalAlignment="Top" Foreground="#718096" IsHitTestVisible="False"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border Name="LeftSidebar" Grid.Column="0" BorderBrush="#E1E5E8" BorderThickness="0,0,1,0" Padding="8">
+                <StackPanel>
+                    <Button Name="Open" Content="開く" Margin="0,0,0,8"/>
+                    <Button Name="ShowArticleDetails" Content="記事詳細" Margin="0,0,0,8"/>
+                    <Button Name="ShowArticleList" Content="記事一覧" Margin="0"/>
+                </StackPanel>
+            </Border>
+            <Grid Name="EditorHost" Grid.Column="2" Background="White"/>
+            <Border Name="RightSidebar" Grid.Column="4" BorderBrush="#E1E5E8" BorderThickness="1,0,0,0" Padding="8">
+                <StackPanel>
+                </StackPanel>
+            </Border>
+            <Border Name="ArticleManagementPanel" Grid.Column="1" Visibility="Collapsed" Padding="8"
+                    BorderBrush="#D5DEE6" BorderThickness="0,0,1,0">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="記事詳細" FontSize="18" FontWeight="Bold" Margin="0,4,0,10"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel Name="ArticleManagementContent" Margin="0,4,0,0">
+                            <Border Background="White" BorderBrush="#D5DEE6" BorderThickness="1" CornerRadius="5" Padding="12">
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,12">
+                                        
+                                        <TextBlock Text="記事詳細" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                    
+                                    <DockPanel Margin="0,0,0,4"><TextBlock Width="50" Text="作成日"/><TextBlock Name="ArticleCreatedAt" Text="未保存"/></DockPanel>
+                                    <DockPanel Margin="0,0,0,4"><TextBlock Width="50" Text="更新日"/><TextBlock Name="ArticleUpdatedAt" Text="未保存"/></DockPanel>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Border Name="FooterArea" Grid.Row="2" BorderBrush="#E1E5E8" BorderThickness="0,1,0,0" Padding="12,0">
+            <TextBlock Name="Status" Text="エディターを準備しています…" VerticalAlignment="Center"
+                       Foreground="#596675" FontSize="12" TextTrimming="CharacterEllipsis"/>
+        </Border>
+    </Grid>
+</Window>

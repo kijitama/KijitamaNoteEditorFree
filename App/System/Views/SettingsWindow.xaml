@@ -1,0 +1,28 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="設定" Width="1080" Height="650" MinWidth="820" MinHeight="535" WindowState="Normal" ResizeMode="CanResize" WindowStartupLocation="CenterOwner" Background="#F4F7F8">
+ <Window.Resources><Style TargetType="Button"><Setter Property="Padding" Value="14,7"/><Setter Property="Margin" Value="4"/></Style></Window.Resources>
+ <DockPanel Margin="20">
+  <TextBlock DockPanel.Dock="Top" Text="設定" FontSize="24" Margin="0,0,0,18"/>
+  <StackPanel DockPanel.Dock="Bottom"><TextBlock Name="SettingsError" Foreground="Firebrick" TextWrapping="Wrap"/><StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0"><Button Name="Cancel" Content="戻る"/><Button Name="Apply" Content="設定を保存" IsDefault="True"/></StackPanel></StackPanel>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><StackPanel Grid.Column="0">
+   <GroupBox Header="記事データ保存フォルダー" Padding="18" Margin="0,0,0,22" Background="White" BorderBrush="#CBD9E2">
+    <StackPanel><TextBlock Text="記事・画像・添付ファイルを保存するフォルダー" Margin="0,0,0,10"/>
+     <DockPanel><Button Name="BrowseDirectory" Content="参照…" DockPanel.Dock="Right"/><TextBox Name="DataDirectory" VerticalContentAlignment="Center" Padding="6" MinWidth="200"/></DockPanel>
+     <TextBlock Text="変更後の保存と記事一覧は、指定したフォルダーを使用します。既存データは自動で移動しません。編集中の保存済み記事は、次の保存時に新しい保存先へ別記事として保存され、元の記事も残ります。" TextWrapping="Wrap" Foreground="#596675" Margin="0,12,0,0"/>
+    </StackPanel>
+   </GroupBox>
+   <GroupBox Header="記事の自動保存" Padding="18" Background="White" BorderBrush="#CBD9E2">
+    <StackPanel><CheckBox Name="AutoSaveEnabled" Content="記事を自動保存する" Margin="0,0,0,14"/>
+     <StackPanel Name="Intervals" Orientation="Horizontal"><RadioButton Name="OneMinute" Content="1分" GroupName="Interval" Margin="0,0,28,0"/><RadioButton Name="FiveMinutes" Content="5分" GroupName="Interval"/></StackPanel>
+     <TextBlock Text="変更がある記事を、選択した間隔で保存します。新しい記事も対象です。日本語入力の変換中は保存を見送ります。" TextWrapping="Wrap" Foreground="#596675" Margin="0,14,0,0"/>
+    </StackPanel>
+   </GroupBox>
+   </StackPanel>
+   <ScrollViewer Grid.Column="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel>
+   
+   
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </DockPanel>
+</Window>

@@ -1,0 +1,26 @@
+[
+  {
+    "title": "KijitamaNoteEditor Free",
+    "description": "MIT License",
+    "file": "../../LICENSE",
+    "source": ""
+  },
+  {
+    "title": "Tiptap / ProseMirror ほか",
+    "description": "本文編集に使用する部品のバージョン、著作権表示、ライセンス原文です。",
+    "file": "Licenses/Editor-THIRD-PARTY-NOTICES.txt",
+    "source": "https://github.com/ueberdosis/tiptap"
+  },
+  {
+    "title": "Microsoft WebView2 SDK",
+    "file": "Libraries/WebView2/LICENSE.txt",
+    "source": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4314.35",
+    "description": "初回取得するSDK部品：使用中のパッケージに含まれるライセンス原文です。"
+  },
+  {
+    "title": "Microsoft WebView2 SDK 第三者通知",
+    "file": "Libraries/WebView2/NOTICE.txt",
+    "source": "https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4314.35",
+    "description": "使用中のパッケージに含まれるNOTICE原文です。"
+  }
+]

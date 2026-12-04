@@ -1,0 +1,15 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Title="ライセンス — KijitamaNoteEditor" Width="880" Height="620" MinWidth="560" MinHeight="360" WindowStartupLocation="CenterOwner" Background="#F4F7F8">
+ <DockPanel Margin="18">
+  <TextBlock DockPanel.Dock="Top" Text="ライセンス" FontSize="24" Margin="0,0,0,14"/>
+  <Button DockPanel.Dock="Bottom" Content="閉じる" IsCancel="True" HorizontalAlignment="Right" Padding="18,6" Margin="0,12,0,0"/>
+  <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="210"/><ColumnDefinition Width="14"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+   <ListBox Name="Documents" DisplayMemberPath="title" Padding="4" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+   <DockPanel Grid.Column="2">
+    <TextBlock DockPanel.Dock="Top" Name="Heading" FontWeight="SemiBold" FontSize="17" TextWrapping="Wrap"/>
+    <TextBlock DockPanel.Dock="Top" Name="Description" TextWrapping="Wrap" Margin="0,6,0,8"/>
+    <TextBox DockPanel.Dock="Top" Name="SourceUrl" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0" Background="Transparent" Foreground="#466680" Margin="0,0,0,8"/>
+    <TextBox Name="Original" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" Padding="10" Background="White"/>
+   </DockPanel>
+  </Grid>
+ </DockPanel>
+</Window>

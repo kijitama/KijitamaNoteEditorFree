@@ -1,0 +1,49 @@
+{
+  "items": [
+    {
+      "label": "ファイル(_F)",
+      "children": [
+        {
+          "label": "記事ファイルを開く",
+          "command": "OpenFile"
+        },
+        {
+          "label": "終了",
+          "command": "Exit"
+        }
+      ]
+    },
+    {
+      "label": "設定(_S)",
+      "children": [
+        {
+          "label": "設定",
+          "command": "Settings"
+        }
+      ]
+    },
+    {
+      "label": "ヘルプ(_H)",
+      "children": [
+        {
+          "label": "ライセンス情報",
+          "command": "License"
+        },
+        {
+          "label": "バージョン情報",
+          "command": "About"
+        }
+      ]
+    }
+  ],
+  "buttonShortcuts": [
+    {
+      "command": "New",
+      "shortcut": "Ctrl+N"
+    },
+    {
+      "command": "Save",
+      "shortcut": "Ctrl+S"
+    }
+  ]
+}

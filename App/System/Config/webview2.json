@@ -1,0 +1,12 @@
+{
+  "installerUrl": "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
+  "sha256": {
+    "Microsoft.Web.WebView2.Core.dll": "ACDD517B951829F763D1255F32DF1E6A936CB8623A7EBFF6B8B24172DEDE6BD6",
+    "Microsoft.Web.WebView2.Wpf.dll": "BAAFA0A595C2CEFB3BE8F18288C3DB76F52E3966C8B99957D5E56CAF1B137BC1",
+    "runtimes/win-arm64/native/WebView2Loader.dll": "05429881D918FD64A3FE4955155C1AF79E66D7B7D944034467874F420BC2265A",
+    "runtimes/win-x64/native/WebView2Loader.dll": "D3FCE90BDEECB08596E377DEA6A316354DD8949E32FF09B89D51BE00C14E21B6",
+    "runtimes/win-x86/native/WebView2Loader.dll": "1D348D3C0A5CB0D985389B68A0FD9BF966C2AED65F5E44BBC0233739B7A57F9E"
+  },
+  "downloadTimeoutSeconds": 300,
+  "packageUrl": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.4314.35/microsoft.web.webview2.1.0.4314.35.nupkg"
+}
